@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PokéDex interactiva con consumo eficiente de PokéAPI, soporte multi-búsqueda, estadísticas y habilidades.">
+    <title>PokéDex Explorer | Consumo PokéAPI</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="badge-tag">API REST &bull; Vanilla JavaScript</div>
+            <h1>⚡ PokéDex Explorer</h1>
+            <p class="subtitle">Explorador interactivo de Pokémon con consumo de datos en tiempo real desde la PokéAPI</p>
+        </header>
+        
+        <!-- Barra de búsqueda dinámica -->
+        <form id="searchForm" class="search-bar" onsubmit="event.preventDefault();">
+            <div class="search-input-wrapper">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="inputSearch" placeholder="Buscar Pokémon por nombre o ID (ej. charizard, 25, mewtwo)..." autocomplete="off">
+            </div>
+            <button type="submit" id="btnSearch" class="btn btn-search">Buscar</button>
+        </form>
+
+        <!-- Botones de acciones rápidas (preserva compatibilidad con la entrega original) -->
+        <div class="buttons-group">
+            <button id="btnPokemons" class="btn btn-primary" title="Explorar listado con carga concurrente">
+                <span class="btn-icon">📋</span> Listar Pokémons
+            </button>
+            <button id="btnDetalle" class="btn btn-secondary" title="Ver ficha técnica completa de Pikachu">
+                <span class="btn-icon">⚡</span> Ver Pikachu
+            </button>
+            <button id="btnHabilidades" class="btn btn-tertiary" title="Ver habilidades y efectos de Pikachu">
+                <span class="btn-icon">💪</span> Habilidades de Pikachu
+            </button>
+        </div>
+
+        <!-- Estados de UI -->
+        <div class="loading" id="loading" role="status" aria-live="polite">
+            <div class="pokeball-spinner"></div>
+            <span>Consultando datos en PokéAPI...</span>
+        </div>
+        
+        <div class="error" id="error" role="alert"></div>
+
+        <!-- Contenedor dinámico de resultados -->
+        <main class="results" id="results">
+            <div class="placeholder">
+                <div class="placeholder-icon">🎮</div>
+                <p>Haz clic en <strong>Listar Pokémons</strong>, busca cualquier criatura en la barra superior o explora las habilidades de Pikachu.</p>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Desarrollado con HTML5, CSS3 y Vanilla JavaScript &bull; Consumiendo <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI v2</a></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

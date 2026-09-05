@@ -1,0 +1,20 @@
+{
+  "name": "pokeapi-explorer",
+  "version": "1.0.0",
+  "description": "Explorador interactivo de Pokémon con consumo concurrente de PokéAPI v2, búsquedas dinámicas y visualización de estadísticas.",
+  "main": "app.js",
+  "scripts": {
+    "test": "node --test test/app.test.js && node --check app.js",
+    "start": "npx -y serve . -l 5500"
+  },
+  "keywords": [
+    "pokemon",
+    "pokeapi",
+    "vanilla-javascript",
+    "rest-api",
+    "frontend",
+    "portfolio"
+  ],
+  "author": "David Leonardo Martínez <davidlealperez522@gmail.com>",
+  "license": "MIT"
+}
